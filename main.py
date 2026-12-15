@@ -1,6 +1,6 @@
-import os,math
+import math,os
 P=[]
-for i in range(2,1000):
+for i in range(2,100):
  if all(i%p for p in P):P+=i,
 def M(n):
  d=n-1;s=(d&-d).bit_length()-1;d>>=s
@@ -32,7 +32,7 @@ def R(n):
 def F(n,L):
  r=math.isqrt(n)
  if r*r==n:
-  k=len(L);F(r,L);L+=L[k:]
+  F(r,L);F(r,L)
  elif M(n):L+=n,
  else:d=R(n);F(d,L);F(n//d,L)
 def S(n):
@@ -41,7 +41,7 @@ def S(n):
   while n%p<1:n//=p;L+=p,
  if n>1:F(n,L)
  s=1
- for p in set(L):s*=(p**(L.count(p)+1)-1)//(p-1)
+ for p in set(L):s*=sum(p**i for i in range(L.count(p)+1))
  return s
 E=os.environ.get;I=E('MAKEFUN_INPUT_DIR','/input');O=E('MAKEFUN_OUTPUT_DIR','/output')
 n=os.listdir(I)[0]
